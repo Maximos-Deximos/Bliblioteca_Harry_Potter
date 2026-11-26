@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Livro">
+  <rect width="32" height="32" rx="7" fill="#0d0f12"/>
+  <path d="M8 7h6.5A2.5 2.5 0 0 1 17 9.5V25a2 2 0 0 0-2-2H8z" fill="#d3a84a"/>
+  <path d="M24 7h-6.5A2.5 2.5 0 0 0 15 9.5V25a2 2 0 0 1 2-2h7z" fill="#f0c75e"/>
+</svg>
