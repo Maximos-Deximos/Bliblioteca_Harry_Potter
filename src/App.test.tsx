@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -83,5 +83,41 @@ describe('RF02 - buscar livros', () => {
     expect(
       screen.getByText('Harry Potter e a Pedra Filosofal'),
     ).toBeInTheDocument()
+  })
+})
+
+describe('RF03 - exibição da lista', () => {
+  it('T03: cada item exibe título e ano, sem capa ou sinopse', async () => {
+    const user = userEvent.setup()
+    const books = [
+      createBook(),
+      createBook({
+        number: 2,
+        title: 'Harry Potter e a Câmara Secreta',
+        releaseDate: 'Jul 2, 1998',
+        description: 'Outra sinopse de teste.',
+        index: 1,
+      }),
+    ]
+    mockBooksResponse(books)
+
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Buscar Livros' }))
+
+    const items = await screen.findAllByRole('listitem')
+    expect(items).toHaveLength(2)
+
+    expect(
+      within(items[0]).getByText('Harry Potter e a Pedra Filosofal'),
+    ).toBeInTheDocument()
+    expect(within(items[0]).getByText('1997')).toBeInTheDocument()
+    expect(within(items[1]).getByText('1998')).toBeInTheDocument()
+
+    const list = screen.getByRole('list')
+    expect(within(list).queryAllByRole('img')).toHaveLength(0)
+    expect(screen.queryByText('Sinopse de teste.')).not.toBeInTheDocument()
+    expect(
+      screen.queryByText('Outra sinopse de teste.'),
+    ).not.toBeInTheDocument()
   })
 })
