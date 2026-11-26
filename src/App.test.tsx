@@ -121,3 +121,51 @@ describe('RF03 - exibição da lista', () => {
     ).not.toBeInTheDocument()
   })
 })
+
+describe('RF04 - seleção e detalhes do livro', () => {
+  it('T04: exibe o card de detalhes ao selecionar um livro', async () => {
+    const user = userEvent.setup()
+    mockBooksResponse([createBook()])
+
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Buscar Livros' }))
+    await user.click(
+      await screen.findByRole('button', {
+        name: /harry potter e a pedra filosofal/i,
+      }),
+    )
+
+    const card = await screen.findByRole('article')
+
+    expect(
+      within(card).getByRole('heading', {
+        name: 'Harry Potter e a Pedra Filosofal',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('T05: o card exibe título, ano, descrição, capa e páginas', async () => {
+    const user = userEvent.setup()
+    const book = createBook()
+    mockBooksResponse([book])
+
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Buscar Livros' }))
+    await user.click(
+      await screen.findByRole('button', {
+        name: /harry potter e a pedra filosofal/i,
+      }),
+    )
+
+    const card = await screen.findByRole('article')
+
+    expect(within(card).getByText('Publicado em 1997')).toBeInTheDocument()
+    expect(within(card).getByText('Sinopse de teste.')).toBeInTheDocument()
+    expect(within(card).getByText('223 páginas')).toBeInTheDocument()
+
+    const cover = within(card).getByRole('img', {
+      name: /capa do livro harry potter e a pedra filosofal/i,
+    })
+    expect(cover).toHaveAttribute('src', book.cover)
+  })
+})

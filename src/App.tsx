@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import BookDetails from './components/BookDetails'
 import BookList from './components/BookList'
 import Header from './components/Header'
 import SearchButton from './components/SearchButton'
@@ -8,6 +9,7 @@ import './App.css'
 
 function App() {
   const [books, setBooks] = useState<Book[]>([])
+  const [selectedBook, setSelectedBook] = useState<Book | null>(null)
 
   const handleSearch = async () => {
     try {
@@ -19,6 +21,10 @@ function App() {
     }
   }
 
+  const handleSelectBook = (book: Book) => {
+    setSelectedBook(book)
+  }
+
   return (
     <div className="app">
       <main className="app__content">
@@ -28,7 +34,11 @@ function App() {
           <SearchButton onClick={handleSearch} />
         </section>
 
-        {books.length > 0 && <BookList books={books} />}
+        {selectedBook && <BookDetails book={selectedBook} />}
+
+        {books.length > 0 && (
+          <BookList books={books} onSelectBook={handleSelectBook} />
+        )}
       </main>
     </div>
   )
