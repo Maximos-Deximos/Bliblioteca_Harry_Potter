@@ -3,9 +3,10 @@ import { extractYear } from '../utils/formatYear'
 
 type BookDetailsProps = {
   book: Book
+  onClose: () => void
 }
 
-function BookDetails({ book }: BookDetailsProps) {
+function BookDetails({ book, onClose }: BookDetailsProps) {
   return (
     <article className="book-details" aria-labelledby="book-details-title">
       <img
@@ -16,9 +17,19 @@ function BookDetails({ book }: BookDetailsProps) {
       />
 
       <div className="book-details__content">
-        <h2 id="book-details-title" className="book-details__title">
-          {book.title}
-        </h2>
+        <div className="book-details__header">
+          <h2 id="book-details-title" className="book-details__title">
+            {book.title}
+          </h2>
+
+          <button
+            type="button"
+            className="book-details__close"
+            onClick={onClose}
+          >
+            Fechar
+          </button>
+        </div>
 
         <p className="book-details__meta">
           <span>Publicado em {extractYear(book.releaseDate)}</span>

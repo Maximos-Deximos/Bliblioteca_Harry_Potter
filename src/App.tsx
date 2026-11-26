@@ -25,6 +25,10 @@ function App() {
     setSelectedBook(book)
   }
 
+  const handleCloseDetails = () => {
+    setSelectedBook(null)
+  }
+
   return (
     <div className="app">
       <main className="app__content">
@@ -34,7 +38,9 @@ function App() {
           <SearchButton onClick={handleSearch} />
         </section>
 
-        {selectedBook && <BookDetails book={selectedBook} />}
+        {selectedBook && (
+          <BookDetails book={selectedBook} onClose={handleCloseDetails} />
+        )}
 
         {books.length > 0 && (
           <BookList books={books} onSelectBook={handleSelectBook} />

@@ -169,3 +169,26 @@ describe('RF04 - seleção e detalhes do livro', () => {
     expect(cover).toHaveAttribute('src', book.cover)
   })
 })
+
+describe('RF05 - fechar detalhes', () => {
+  it('T06: oculta o card e mantém a lista acessível sem nova busca', async () => {
+    const user = userEvent.setup()
+    const fetchMock = mockBooksResponse([createBook()])
+
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Buscar Livros' }))
+    await user.click(
+      await screen.findByRole('button', {
+        name: /harry potter e a pedra filosofal/i,
+      }),
+    )
+
+    const card = await screen.findByRole('article')
+    await user.click(within(card).getByRole('button', { name: 'Fechar' }))
+
+    expect(screen.queryByRole('article')).not.toBeInTheDocument()
+    expect(screen.getByRole('list')).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+})
