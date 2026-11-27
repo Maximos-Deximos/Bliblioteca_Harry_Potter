@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -190,5 +190,46 @@ describe('RF05 - fechar detalhes', () => {
     expect(screen.getByRole('list')).toBeInTheDocument()
     expect(screen.getAllByRole('listitem')).toHaveLength(1)
     expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+})
+
+type MockResponse = {
+  ok: boolean
+  status: number
+  json: () => Promise<Book[]>
+}
+
+describe('RF06 - feedback de carregamento', () => {
+  it('T07: exibe "Buscando livros..." e desabilita o botão durante a consulta', async () => {
+    const user = userEvent.setup()
+    let resolveFetch!: (response: MockResponse) => void
+    const pendingResponse = new Promise<MockResponse>((resolve) => {
+      resolveFetch = resolve
+    })
+    const fetchMock = vi.fn().mockReturnValue(pendingResponse)
+    vi.stubGlobal('fetch', fetchMock)
+
+    render(<App />)
+    const searchButton = screen.getByRole('button', { name: 'Buscar Livros' })
+
+    await user.click(searchButton)
+
+    expect(screen.getByText('Buscando livros...')).toBeInTheDocument()
+    expect(searchButton).toBeDisabled()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    await act(async () => {
+      resolveFetch({
+        ok: true,
+        status: 200,
+        json: async () => [createBook()],
+      })
+    })
+
+    expect(
+      await screen.findByText('Harry Potter e a Pedra Filosofal'),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('Buscando livros...')).not.toBeInTheDocument()
+    expect(searchButton).toBeEnabled()
   })
 })
