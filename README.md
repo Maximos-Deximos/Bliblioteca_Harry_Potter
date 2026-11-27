@@ -26,8 +26,9 @@ https://github.com/fedeperin/potterapi
 
 ### Como instalar
 
+Na raiz do projeto
 ```bash
-npm run build na raiz do projeto
+npm run build
 ```
 
 ### Como executar
@@ -51,8 +52,6 @@ npm run dev
 
 ## Capturas de tela
 
-![alt text](image.png)
-
-![alt text](Captura_de_tela_20261127_083327.png)
-
-![alt text](Captura_de_tela_20261127_083307.png)
+![alt text](public/image.png) 
+![alt text](public/Captura_de_tela_20261127_083327.png) 
+![alt text](public/Captura_de_tela_20261127_083307.png)
