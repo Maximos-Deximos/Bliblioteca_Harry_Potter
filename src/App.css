@@ -104,6 +104,43 @@
   }
 }
 
+.error-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+}
+
+.error-message__text {
+  color: var(--color-text);
+}
+
+.error-message__retry {
+  flex-shrink: 0;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-danger);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-danger);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.error-message__retry:hover {
+  background-color: var(--color-danger);
+  color: var(--color-bg);
+}
+
 .book-list-section {
   display: flex;
   flex-direction: column;

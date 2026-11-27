@@ -233,3 +233,40 @@ describe('RF06 - feedback de carregamento', () => {
     expect(searchButton).toBeEnabled()
   })
 })
+
+describe('RF07 - tratamento de erros', () => {
+  it('T08: exibe mensagem de erro e permite tentar novamente', async () => {
+    const user = userEvent.setup()
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 500,
+        json: async () => ({}),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => [createBook()],
+      })
+    vi.stubGlobal('fetch', fetchMock)
+
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Buscar Livros' }))
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent(
+      'Não foi possível buscar os livros. Verifique sua conexão e tente novamente.',
+    )
+
+    await user.click(
+      within(alert).getByRole('button', { name: 'Tentar novamente' }),
+    )
+
+    expect(
+      await screen.findByText('Harry Potter e a Pedra Filosofal'),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+})

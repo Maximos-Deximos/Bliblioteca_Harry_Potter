@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import BookDetails from './components/BookDetails'
 import BookList from './components/BookList'
+import ErrorMessage from './components/ErrorMessage'
 import Header from './components/Header'
 import LoadingMessage from './components/LoadingMessage'
 import SearchButton from './components/SearchButton'
@@ -8,10 +9,14 @@ import { fetchBooks } from './services/potterApi'
 import type { Book } from './types/book'
 import './App.css'
 
+const SEARCH_ERROR_MESSAGE =
+  'Não foi possível buscar os livros. Verifique sua conexão e tente novamente.'
+
 function App() {
   const [books, setBooks] = useState<Book[]>([])
   const [selectedBook, setSelectedBook] = useState<Book | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const handleSearch = async () => {
     if (isLoading) {
@@ -19,13 +24,13 @@ function App() {
     }
 
     setIsLoading(true)
+    setError(null)
 
     try {
       const data = await fetchBooks()
       setBooks(data)
-    } catch (error) {
-      // RF07: o feedback de erro para o usuário será implementado na próxima etapa.
-      console.error('Não foi possível buscar os livros.', error)
+    } catch {
+      setError(SEARCH_ERROR_MESSAGE)
     } finally {
       setIsLoading(false)
     }
@@ -49,6 +54,8 @@ function App() {
         </section>
 
         {isLoading && <LoadingMessage />}
+
+        {error && <ErrorMessage message={error} onRetry={handleSearch} />}
 
         {selectedBook && (
           <BookDetails book={selectedBook} onClose={handleCloseDetails} />
