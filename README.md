@@ -26,7 +26,11 @@ https://github.com/fedeperin/potterapi
 
 ### Como instalar
 
-Na raiz do projeto
+Na raiz do projeto:
+```bash
+npm install
+```
+Depois:
 ```bash
 npm run build
 ```
