@@ -1,34 +1,71 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import BookDetails from './components/BookDetails'
+import BookList from './components/BookList'
+import ErrorMessage from './components/ErrorMessage'
+import Header from './components/Header'
+import LoadingMessage from './components/LoadingMessage'
+import SearchButton from './components/SearchButton'
+import { fetchBooks } from './services/potterApi'
+import type { Book } from './types/book'
 import './App.css'
 
+const SEARCH_ERROR_MESSAGE =
+  'Não foi possível buscar os livros. Verifique sua conexão e tente novamente.'
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [books, setBooks] = useState<Book[]>([])
+  const [selectedBook, setSelectedBook] = useState<Book | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const handleSearch = async () => {
+    if (isLoading) {
+      return
+    }
+
+    setIsLoading(true)
+    setError(null)
+
+    try {
+      const data = await fetchBooks()
+      setBooks(data)
+    } catch {
+      setError(SEARCH_ERROR_MESSAGE)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleSelectBook = (book: Book) => {
+    setSelectedBook(book)
+  }
+
+  const handleCloseDetails = () => {
+    setSelectedBook(null)
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="app">
+      <main className="app__content">
+        <Header />
+
+        <section className="search-section" aria-label="Busca de livros">
+          <SearchButton onClick={handleSearch} disabled={isLoading} />
+        </section>
+
+        {isLoading && <LoadingMessage />}
+
+        {error && <ErrorMessage message={error} onRetry={handleSearch} />}
+
+        {selectedBook && (
+          <BookDetails book={selectedBook} onClose={handleCloseDetails} />
+        )}
+
+        {books.length > 0 && (
+          <BookList books={books} onSelectBook={handleSelectBook} />
+        )}
+      </main>
+    </div>
   )
 }
 
