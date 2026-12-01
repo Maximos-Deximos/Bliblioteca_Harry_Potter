@@ -63,3 +63,15 @@ npm run dev
 <img width="1920" height="937" alt="Captura_de_tela_20261127_083338" src="https://github.com/user-attachments/assets/8dbdced2-2642-4fbc-b263-e28bbbee1c54" />
 
 
+## Documentação do teste
+
+**T01:** ja estava aberto, porém ocorreu tudo perfeitamente.
+**T02:** a função de buscar livros esta correta, ele busca corretamente.
+**T03:** ele verifica sim, e catagola isso por ano, e sua organização é também assim.
+**T04:** a parte de selecionar livros esta funcionando.
+**T05:** o card funciona perfeitamente mostrando tudo.
+**T06:** o card se fecha e deixa para vermos o resto da listagem.
+**T07:** sim acontece.
+**T08:** quando desliguei a internet mostrou falha como esperado, e o aviso da falta de conexão, mas se ja tiver com a listagem dar para funcionar.
+**T09:** ele mostrsa quando a internet esta desligada o erro de conexão.
+**T10:** quando espremir a tela funcionou, deu para uso.
